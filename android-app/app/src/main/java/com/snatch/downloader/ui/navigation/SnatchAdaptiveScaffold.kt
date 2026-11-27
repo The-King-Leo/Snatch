@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.snatch.downloader.bridge.UiDownloadItem
+import kotlinx.coroutines.launch
 
 enum class SnatchTab(val label: String) {
     Downloads("Downloads"),
@@ -32,6 +33,7 @@ fun SnatchAdaptiveScaffold(
 ) {
     var currentTab by remember { mutableStateOf(SnatchTab.Downloads) }
     val navigator = rememberListDetailPaneScaffoldNavigator<String>()
+    val scope = rememberCoroutineScope()
     var urlInput by remember { mutableStateOf("") }
 
     NavigationSuiteScaffold(
@@ -60,7 +62,9 @@ fun SnatchAdaptiveScaffold(
                                 items(items, key = { it.id }) { item ->
                                     ElevatedCard(
                                         modifier = Modifier.fillMaxWidth().clickable {
-                                            navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, item.id)
+                                            scope.launch {
+                                                navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, item.id)
+                                            }
                                         }
                                     ) {
                                         Column(Modifier.padding(16.dp)) {
@@ -79,7 +83,7 @@ fun SnatchAdaptiveScaffold(
                     },
                     detailPane = {
                         AnimatedPane {
-                            val selectedId = navigator.currentDestination?.content
+                            val selectedId = navigator.currentDestination?.contentKey
                             val item = items.firstOrNull { it.id == selectedId }
                             Column(Modifier.fillMaxSize().padding(24.dp)) {
                                 if (item == null) {

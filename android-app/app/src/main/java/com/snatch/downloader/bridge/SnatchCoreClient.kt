@@ -38,8 +38,8 @@ class SnatchCoreClient @Inject constructor(
         )
     )
 
-    private val _downloads = MutableStateFlow>(emptyMap())
-    val downloads: StateFlow> = _downloads
+    private val _downloads = MutableStateFlow(emptyMap<String, UiDownloadItem>())
+    val downloads: StateFlow<Map<String, UiDownloadItem>> = _downloads
 
     fun setSpeedPreset(preset: SpeedPreset) = engine.setGlobalSpeedPreset(preset)
 
