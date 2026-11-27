@@ -1,0 +1,15 @@
+# Rust build artifacts (can be 5-15 GB!)
+snatch-core/target/
+
+# Android / Gradle build artifacts
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/app/src/main/jniLibs/
+android-app/app/src/main/java/com/snatch/downloader/core/
+
+# Secrets & signing keys (NEVER commit these!)
+*.jks
+*.keystore
+.env
